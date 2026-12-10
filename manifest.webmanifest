@@ -1,0 +1,16 @@
+{
+  "name": "ChatLingo",
+  "short_name": "ChatLingo",
+  "description": "Practice a language locally through role-play conversations. Pick a language, CEFR level, and scenario; chat with an AI partner using your own Gemini key, get correction hints and vocab cards, and build your personal phrase book with spaced-repetition review. No servers, no accounts, no telemetry.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#059669",
+  "orientation": "any",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-44.svg", "sizes": "44x44", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

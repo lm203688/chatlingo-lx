@@ -1,0 +1,52 @@
+{
+  "name": "ChatLingo",
+  "shortName": "ChatLingo",
+  "tagline": "Local AI language conversation practice",
+  "description": "Practice a language locally through role-play conversations. Pick a language, CEFR level, and scenario; chat with an AI partner using your own Gemini key, get correction hints and vocab cards, and build your personal phrase book with spaced-repetition review. No servers, no accounts, no telemetry.",
+  "theme": "#059669",
+  "category": "Productivity",
+  "price": "19",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Manual phrase book (up to 20/month) + AI conversations (up to 20/month)", "aiLimit": "up to 20 AI conversations per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$19 once" },
+  "features": [
+    "Pick a language, CEFR level (A1–C2), and scenario; role-play a conversation with an AI partner",
+    "Correction hints and vocab cards after every exchange",
+    "Personal phrase book: new phrases are saved automatically and reviewed with spaced repetition",
+    "Manual phrase entry + CSV / JSON export in clean columns",
+    "IndexedDB local storage — zero upload",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Practice", "value": "Role-play scenes at your CEFR level" },
+    { "label": "Price", "value": "$19 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "ChatLingo vs free AI chat",
+    "headers": ["ChatLingo", "Free AI chat"],
+    "rows": [
+      ["$19 once", "Free (chat only)"],
+      ["CEFR-level role-play + phrase book + review", "Unstructured conversation"],
+      ["Local, no account", "Cloud + account required"]
+    ]
+  },
+  "faq": [
+    { "q": "Where is my data stored?", "a": "On your device in IndexedDB. Nothing is uploaded." },
+    { "q": "Does it use AI?", "a": "Yes — role-play conversations with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "Is there a free version?", "a": "Yes — manual phrase book (up to 20/month) and AI conversations (up to 20/month) are free. Pro removes the limits." },
+    { "q": "What does Pro cost?", "a": "$19 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + CEFR-structured role-play + phrase book you keep.",
+  "keywords": ["language practice", "language learning", "conversation practice", "cefr", "role-play", "phrase book", "local", "offline", "privacy", "ai language"],
+  "jsonldType": "SoftwareApplication",
+  "social": "ChatLingo: local AI language role-play practice, $19 once, zero upload.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "DeckMind — flashcards with spaced repetition", "desc": "Turn the words you meet into flashcards for memory work.", "url": "" }
+  ]
+}

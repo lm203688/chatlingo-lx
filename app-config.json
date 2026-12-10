@@ -1,0 +1,69 @@
+{
+  "name": "ChatLingo",
+  "modules": ["db", "stats", "csv-export", "gemini-extract", "settings", "limit", "phrases"],
+  "primaryTab": "phrases",
+  "modulesCfg": {
+    "db": {
+      "name": "chatlingo",
+      "version": 1,
+      "stores": [
+        {
+          "name": "phrases",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            { "name": "language", "keyPath": "language" },
+            { "name": "due", "keyPath": "due" }
+          ]
+        },
+        {
+          "name": "sessions",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            { "name": "createdAt", "keyPath": "createdAt" }
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "source": "phrases",
+      "metrics": [
+        { "key": "count", "label": "Phrases", "op": "count" },
+        { "key": "due", "label": "To review", "op": "due" }
+      ],
+      "table": { "title": "By language", "columns": ["Language", "Count"], "rows": "cat", "groupBy": "language", "sumField": "id" }
+    },
+    "csv-export": {
+      "columns": ["language", "level", "scenario", "phrase", "meaning", "source", "createdAt"],
+      "source": "phrases",
+      "fileName": "chatlingo-phrases.csv",
+      "jsonFileName": "chatlingo-phrases.json"
+    },
+    "settings": {
+      "storageKey": "chatlingo_ai_key",
+      "providers": [
+        { "id": "gemini", "label": "Gemini", "supported": true },
+        { "id": "openai", "label": "OpenAI", "supported": false },
+        { "id": "anthropic", "label": "Anthropic", "supported": false }
+      ]
+    },
+    "limit": { "prefix": "chatlingo_ai_", "max": 20 }
+  },
+  "ai": {
+    "prompt": "You are a JSON-returning assistant. Follow the instruction and respond with JSON only.",
+    "required": [],
+    "mock": {
+      "assistantReply": "Hello! Nice to meet you. Are you traveling somewhere this week?",
+      "corrections": ["Try: \"I am visiting Paris next week.\""],
+      "vocab": [{ "word": "journey", "meaning": "an act of traveling from one place to another" }],
+      "newPhrase": "Nice to meet you",
+      "newPhraseMeaning": "A polite greeting when meeting someone for the first time"
+    }
+  },
+  "about": {
+    "name": "ChatLingo",
+    "body": "<p>ChatLingo is a local language-practice tool. Pick a language, CEFR level, and scenario; role-play a conversation with an AI partner (your own key); get correction hints and vocab cards; and build your personal phrase book with spaced-repetition review. No servers, no accounts, no telemetry — all data stays on your device.</p><h3>AI</h3><p>Conversations use a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 20 manual phrases and 20 AI conversations per month (soft limit). Pro removes the limits.</p>"
+  },
+  "vendorFsrs": false
+}
